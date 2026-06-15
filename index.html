@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Data project</p>
+          <h1>Analytics Dashboard</h1>
+        </div>
+
+        <form class="filters" id="filters">
+          <label>
+            Range
+            <select id="range-filter">
+              <option value="7">7 days</option>
+              <option value="30" selected>30 days</option>
+              <option value="90">90 days</option>
+            </select>
+          </label>
+          <label>
+            Channel
+            <select id="channel-filter">
+              <option value="all">All channels</option>
+              <option value="Organic">Organic</option>
+              <option value="Social">Social</option>
+              <option value="Email">Email</option>
+              <option value="Paid">Paid</option>
+            </select>
+          </label>
+        </form>
+      </header>
+
+      <section class="kpi-grid" id="kpi-grid" aria-label="Key metrics"></section>
+
+      <section class="chart-grid">
+        <article class="panel">
+          <header class="panel-head">
+            <h2>Revenue trend</h2>
+            <span id="range-label">30 days</span>
+          </header>
+          <svg class="line-chart" id="line-chart" viewBox="0 0 720 320" role="img" aria-label="Revenue line chart"></svg>
+        </article>
+
+        <article class="panel">
+          <header class="panel-head">
+            <h2>Channel mix</h2>
+            <span id="channel-label">All</span>
+          </header>
+          <div class="bar-chart" id="bar-chart" aria-label="Channel bar chart"></div>
+        </article>
+      </section>
+
+      <section class="panel table-panel">
+        <header class="panel-head">
+          <h2>Campaigns</h2>
+          <span id="row-count">0 rows</span>
+        </header>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Campaign</th>
+                <th>Channel</th>
+                <th>Revenue</th>
+                <th>Visits</th>
+                <th>Conversion</th>
+              </tr>
+            </thead>
+            <tbody id="campaign-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
